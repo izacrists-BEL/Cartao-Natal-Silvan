@@ -135,7 +135,7 @@
 
     <div class="nativity-box">
       <img class="gtj-corner-logo" src="logo-gtj.png" alt="G.T.J Eventos">
-      <svg class="nativity-svg" viewBox="0 0 360 155" xmlns="http://w3.org">
+      <svg class="nativity-svg" viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
         <circle cx="180" cy="24" r="18" fill="rgba(253, 224, 71, 0.25)"/>
         <polygon points="180,6 184,18 197,18 187,25 191,37 180,30 169,37 173,25 163,18 176,18" fill="#fde047"/>
         <line x1="180" y1="38" x2="180" y2="85" stroke="rgba(253, 224, 71, 0.45)" stroke-width="2" stroke-dasharray="3,3"/>
@@ -181,9 +181,10 @@
       <a class="btn btn-wpp" id="wpp-link" href="#" target="_blank">Enviar no WhatsApp 📲</a>
     </div>
   </div>
+
   <script>
-      var shareText = '⭐ De Silvan Neto: Feliz Natal! Toque na estrela para abrir o seu presente: ' + window.location.href;
-    document.getElementById('wpp-link').href = 'https://' + 'wa.me/?text=' + encodeURIComponent(shareText);
+    var shareText = '⭐ De Silvan Neto: Feliz Natal! Toque na estrela para abrir o seu presente: ' + window.location.href;
+    document.getElementById('wpp-link').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(shareText);
 
     var audioCtx = null;
     var isPlaying = false;
@@ -193,9 +194,14 @@
 
     function playMelody() {
       if (!isPlaying) return;
-      if (!audioCtx && window.AudioContext) audioCtx = new window.AudioContext();
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx && AudioCtx) {
+        audioCtx = new AudioCtx();
+      }
       if (!audioCtx) return;
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
       var time = audioCtx.currentTime;
       var totalDuration = 0;
       for (var i = 0; i < freqs.length; i++) {
