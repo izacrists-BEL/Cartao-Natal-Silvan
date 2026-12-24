@@ -50,7 +50,6 @@
       text-shadow: 0 0 14px rgba(255, 215, 0, 0.6);
     }
 
-    /* Presépio em destaque + Logotipo GTJ no canto */
     .nativity-box {
       background: linear-gradient(180deg, #1e1b4b 0%, #312e81 65%, #451a03 100%);
       border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 18px;
@@ -74,7 +73,6 @@
       border-left: 3px solid #ffd700;
     }
 
-    /* Caixinha de presente animada */
     .gift-stage {
       position: relative; width: 220px; height: 250px; margin: 18px auto 6px;
       display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
@@ -142,7 +140,6 @@
 <body>
   <canvas id="fx-canvas"></canvas>
 
-  <!-- TELA INICIAL SÓ COM A ESTRELA -->
   <div class="container" id="screen-intro">
     <div class="intro-title">De Silvan Neto ✨</div>
     <p style="font-size: 0.95rem; color: #cbd5e1; margin-top: 6px;">Toque na estrela para abrir o seu presente de Natal</p>
@@ -151,7 +148,6 @@
     </div>
   </div>
 
-  <!-- CARTÃO ABERTO -->
   <div class="container hidden" id="screen-card">
     <div class="lights">
       <span class="light"></span><span class="light"></span><span class="light"></span>
@@ -160,7 +156,6 @@
 
     <h1>Feliz Natal! 🎄</h1>
 
-    <!-- PRESÉPIO COM LOGOTIPO GTJ NO CANTINHO -->
     <div class="nativity-box">
       <img class="gtj-corner-logo" src="logo-gtj.png" alt="G.T.J Eventos">
       <svg class="nativity-svg" viewBox="0 0 360 155" xmlns="http://w3.org">
@@ -190,7 +185,6 @@
         "Que o nascimento do Menino Jesus renove a fé, a esperança e encha o seu lar de paz, amor e bênçãos neste Natal!" ✨🙏
       </p>
 
-      <!-- CAIXINHA COM A FOTO SAINDO DE DENTRO -->
       <div class="gift-stage" id="gift-stage">
         <div class="photo-pop">
           <img src="IMG_20261223_235927.png" alt="Silvan Neto">
@@ -218,25 +212,25 @@
     let isPlaying = false;
     let musicTimer = null;
 
-    const melody = [
+    const melody = new Array(
+      { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.5 },
+      { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.5 },
+      { f: 659.25, d: 0.25 }, { f: 783.99, d: 0.25 }, { f: 523.25, d: 0.35 },
+      { f: 587.33, d: 0.15 }, { f: 659.25, d: 0.8 },
 Use o código com cuidado.
-{ f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.5 },
-{ f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.5 },
-{ f: 659.25, d: 0.25 }, { f: 783.99, d: 0.25 }, { f: 523.25, d: 0.35 },
-{ f: 587.33, d: 0.15 }, { f: 659.25, d: 0.8 },
 { f: 698.46, d: 0.25 }, { f: 698.46, d: 0.25 }, { f: 698.46, d: 0.35 },
 { f: 698.46, d: 0.15 }, { f: 698.46, d: 0.25 }, { f: 659.25, d: 0.25 },
 { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 },
 { f: 587.33, d: 0.25 }, { f: 587.33, d: 0.25 }, { f: 659.25, d: 0.25 },
 { f: 587.33, d: 0.5 }, { f: 783.99, d: 0.5 }
-];
+);
 function playMelody() {
 if (!isPlaying) return;
 if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 if (audioCtx.state === 'suspended') audioCtx.resume();
 let time = audioCtx.currentTime;
 let totalDuration = 0;
-melody.forEach(item => {
+melody.forEach(function(item) {
 const osc = audioCtx.createOscillator();
 const gain = audioCtx.createGain();
 osc.type = 'triangle';
@@ -266,8 +260,9 @@ playMelody();
 }
 const canvas = document.getElementById('fx-canvas');
 const ctx = canvas.getContext('2d');
-const flakes = [];
-const sparks = [];
+const flakes = new Array();
+const sparks = new Array();
+const colors = new Array('#ffd700', '#ef4444', '#22c55e', '#38bdf8', '#ffffff');
 function resizeCanvas() {
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
@@ -277,7 +272,6 @@ resizeCanvas();
 function spawnFirework() {
 const x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
 const y = Math.random() * canvas.height * 0.45 + 40;
-const colors = ['#ffd700', '#ef4444', '#22c55e', '#38bdf8', '#ffffff'];
 const color = colors[Math.floor(Math.random() * colors.length)];
 for (let i = 0; i < 28; i++) {
 const angle = (Math.PI * 2 / 28) * i;
@@ -304,7 +298,7 @@ setInterval(spawnFirework, 1800);
 function animate() {
 ctx.clearRect(0, 0, canvas.width, canvas.height);
 ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-flakes.forEach(f => {
+flakes.forEach(function(f) {
 ctx.beginPath();
 ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
 ctx.fill();
@@ -335,16 +329,9 @@ document.getElementById('screen-card').classList.remove('hidden');
 isPlaying = true;
 playMelody();
 startChristmasEvent();
-setTimeout(() => {
+setTimeout(function() {
 document.getElementById('gift-stage').classList.add('opened');
 }, 450);
 }
 
 
-
-3. Toque em **Commit changes**, aguarde **1 minuto** e recarregue **`https://izacrists-bel.github.io/Cartao-Natal-Silvan/`** para testar a abertura da estrela e ver o resultado completo.
-
-<FollowUp>
-Se você quiser **ajustar a posição ou o tamanho do logotipo G.T.J** dentro da cena do presépio depois de abrir a estrela, me avise onde prefere que ele fique!
-</FollowUp>
-Testar sem personalização
