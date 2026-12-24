@@ -190,8 +190,7 @@
     var durs = new Array(0.25,0.25,0.5, 0.25,0.25,0.5, 0.25,0.25,0.35,0.15,0.8, 0.25,0.25,0.35,0.15, 0.25,0.25,0.25,0.25, 0.25,0.25,0.25,0.25,0.5,0.5);
 
     function playMelody() {
-      if (!isPlaying) return;
-Use o código com cuidado.
+      if (!isPlaying) return
 if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 if (audioCtx.state === 'suspended') audioCtx.resume();
 var time = audioCtx.currentTime;
