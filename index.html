@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Silvan Neto te deseja Feliz Natal! 🎄</title>
+  <title>De Silvan Neto — Feliz Natal! 🎄</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
     body {
@@ -23,25 +23,16 @@
       box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65); margin: 10px 0;
     }
     .intro-title {
-      font-size: 1.45rem; font-weight: bold; color: #ffd700;
+      font-size: 1.55rem; font-weight: bold; color: #ffd700;
       text-shadow: 0 0 12px rgba(255, 215, 0, 0.6); margin-bottom: 6px;
     }
     .intro-stage {
       display: flex; align-items: center; justify-content: center;
-      gap: 18px; margin: 18px 0 8px;
+      margin: 22px 0 10px;
     }
     .star-btn {
-      font-size: 5rem; background: none; border: none; cursor: pointer;
+      font-size: 5.5rem; background: none; border: none; cursor: pointer;
       animation: pulse 1.4s infinite; line-height: 1;
-    }
-    .gtj-logo-intro {
-      width: 112px; height: auto; border-radius: 16px;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
-      animation: floatLogo 2.6s ease-in-out infinite;
-    }
-    @keyframes floatLogo {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
     }
     @keyframes pulse {
       0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 12px #ffd700); }
@@ -59,12 +50,18 @@
       text-shadow: 0 0 14px rgba(255, 215, 0, 0.6);
     }
 
-    /* Presépio em destaque */
+    /* Presépio em destaque + Logotipo GTJ no canto */
     .nativity-box {
       background: linear-gradient(180deg, #1e1b4b 0%, #312e81 65%, #451a03 100%);
       border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 18px;
       padding: 12px 10px 8px; margin: 10px 0 14px; position: relative;
       box-shadow: inset 0 0 25px rgba(255, 215, 0, 0.15);
+    }
+    .gtj-corner-logo {
+      position: absolute; top: 8px; right: 8px; width: 58px; height: auto;
+      border-radius: 12px; opacity: 0.95;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.65));
+      z-index: 3;
     }
     .nativity-svg { width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto; }
 
@@ -145,13 +142,12 @@
 <body>
   <canvas id="fx-canvas"></canvas>
 
-  <!-- TELA INICIAL DA ESTRELA + LOGOTIPO GTJ EVENTOS -->
+  <!-- TELA INICIAL SÓ COM A ESTRELA -->
   <div class="container" id="screen-intro">
-    <div class="intro-title">Silvan Neto te deseja... ✨</div>
+    <div class="intro-title">De Silvan Neto ✨</div>
     <p style="font-size: 0.95rem; color: #cbd5e1; margin-top: 6px;">Toque na estrela para abrir o seu presente de Natal</p>
     <div class="intro-stage">
       <button class="star-btn" onclick="openCard()" aria-label="Abrir cartão de Natal">⭐</button>
-      <img class="gtj-logo-intro" src="logo-gtj.png" alt="G.T.J Eventos - Grupo TamoJunto">
     </div>
   </div>
 
@@ -164,8 +160,9 @@
 
     <h1>Feliz Natal! 🎄</h1>
 
-    <!-- PRESÉPIO EM DESTAQUE -->
+    <!-- PRESÉPIO COM LOGOTIPO GTJ NO CANTINHO -->
     <div class="nativity-box">
+      <img class="gtj-corner-logo" src="logo-gtj.png" alt="G.T.J Eventos">
       <svg class="nativity-svg" viewBox="0 0 360 155" xmlns="http://w3.org">
         <circle cx="180" cy="24" r="18" fill="rgba(253, 224, 71, 0.25)"/>
         <polygon points="180,6 184,18 197,18 187,25 191,37 180,30 169,37 173,25 163,18 176,18" fill="#fde047"/>
@@ -214,20 +211,24 @@
   </div>
 
   <script>
-    const shareText = '⭐ Silvan Neto te deseja um Feliz Natal! Toque na estrela para abrir: ' + window.location.href;
+    const shareText = '⭐ De Silvan Neto: Feliz Natal! Toque na estrela para abrir o seu presente: ' + window.location.href;
     document.getElementById('wpp-link').href = 'https://whatsapp.com' + encodeURIComponent(shareText);
 
     let audioCtx = null;
     let isPlaying = false;
+    let musicTimer = null;
+
+    const melody = [
 Use o código com cuidado.
-let musicTimer = null;
-const notes = [
-[659.25, 0.25], [659.25, 0.25], [659.25, 0.5],
-[659.25, 0.25], [659.25, 0.25], [659.25, 0.5],
-[659.25, 0.25], [783.99, 0.25], [523.25, 0.35], [587.33, 0.15], [659.25, 0.8],
-[698.46, 0.25], [698.46, 0.25], [698.46, 0.35], [698.46, 0.15],
-[698.46, 0.25], [659.25, 0.25], [659.25, 0.25], [659.25, 0.25],
-[659.25, 0.25], [587.33, 0.25], [587.33, 0.25], [659.25, 0.25], [587.33, 0.5], [783.99, 0.5]
+{ f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.5 },
+{ f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.5 },
+{ f: 659.25, d: 0.25 }, { f: 783.99, d: 0.25 }, { f: 523.25, d: 0.35 },
+{ f: 587.33, d: 0.15 }, { f: 659.25, d: 0.8 },
+{ f: 698.46, d: 0.25 }, { f: 698.46, d: 0.25 }, { f: 698.46, d: 0.35 },
+{ f: 698.46, d: 0.15 }, { f: 698.46, d: 0.25 }, { f: 659.25, d: 0.25 },
+{ f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 },
+{ f: 587.33, d: 0.25 }, { f: 587.33, d: 0.25 }, { f: 659.25, d: 0.25 },
+{ f: 587.33, d: 0.5 }, { f: 783.99, d: 0.5 }
 ];
 function playMelody() {
 if (!isPlaying) return;
@@ -235,19 +236,19 @@ if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)
 if (audioCtx.state === 'suspended') audioCtx.resume();
 let time = audioCtx.currentTime;
 let totalDuration = 0;
-notes.forEach(([freq, dur]) => {
+melody.forEach(item => {
 const osc = audioCtx.createOscillator();
 const gain = audioCtx.createGain();
 osc.type = 'triangle';
-osc.frequency.setValueAtTime(freq, time);
+osc.frequency.setValueAtTime(item.f, time);
 gain.gain.setValueAtTime(0.18, time);
-gain.gain.exponentialRampToValueAtTime(0.001, time + dur * 0.95);
+gain.gain.exponentialRampToValueAtTime(0.001, time + item.d * 0.95);
 osc.connect(gain);
 gain.connect(audioCtx.destination);
 osc.start(time);
-osc.stop(time + dur);
-time += dur + 0.04;
-totalDuration += (dur + 0.04) * 1000;
+osc.stop(time + item.d);
+time += item.d + 0.04;
+totalDuration += (item.d + 0.04) * 1000;
 });
 musicTimer = setTimeout(playMelody, totalDuration + 600);
 }
@@ -265,8 +266,8 @@ playMelody();
 }
 const canvas = document.getElementById('fx-canvas');
 const ctx = canvas.getContext('2d');
-let flakes = [];
-let sparks = [];
+const flakes = [];
+const sparks = [];
 function resizeCanvas() {
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
@@ -282,8 +283,10 @@ for (let i = 0; i < 28; i++) {
 const angle = (Math.PI * 2 / 28) * i;
 const speed = Math.random() * 2.8 + 1.2;
 sparks.push({
-x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-alpha: 1, color
+x: x, y: y,
+vx: Math.cos(angle) * speed,
+vy: Math.sin(angle) * speed,
+alpha: 1, color: color
 });
 }
 }
@@ -308,7 +311,8 @@ ctx.fill();
 f.y += f.s;
 if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
 });
-sparks.forEach((p, idx) => {
+for (let i = sparks.length - 1; i >= 0; i--) {
+const p = sparks[i];
 ctx.globalAlpha = p.alpha;
 ctx.fillStyle = p.color;
 ctx.beginPath();
@@ -318,8 +322,8 @@ p.x += p.vx;
 p.y += p.vy;
 p.vy += 0.03;
 p.alpha -= 0.018;
-if (p.alpha <= 0) sparks.splice(idx, 1);
-});
+if (p.alpha <= 0) sparks.splice(i, 1);
+}
 ctx.globalAlpha = 1;
 requestAnimationFrame(animate);
 }
@@ -338,8 +342,9 @@ document.getElementById('gift-stage').classList.add('opened');
 
 
 
-3. Toque em **Commit changes**, aguarde **1 minuto** e recarregue **`https://izacrists-bel.github.io/Cartao-Natal-Silvan/`**.
+3. Toque em **Commit changes**, aguarde **1 minuto** e recarregue **`https://izacrists-bel.github.io/Cartao-Natal-Silvan/`** para testar a abertura da estrela e ver o resultado completo.
 
 <FollowUp>
-Se você quiser também **exibir o logotipo G.T.J Eventos dentro do cartão aberto** (por exemplo, no rodapé ou ao lado da assinatura) ou **ajustar o tamanho dele ao lado da estrela**, me avise como ficou quando abrir o link.
+Se você quiser **ajustar a posição ou o tamanho do logotipo G.T.J** dentro da cena do presépio depois de abrir a estrela, me avise onde prefere que ele fique!
 </FollowUp>
+Testar sem personalização
