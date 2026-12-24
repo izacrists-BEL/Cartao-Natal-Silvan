@@ -3,128 +3,343 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Feliz Natal, Silvan! 🎄</title>
+  <title>Silvan Neto te deseja Feliz Natal! 🎄</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
     body {
-      background: radial-gradient(circle at top, #1b263b 0%, #09151e 100%);
+      background: radial-gradient(circle at top, #172554 0%, #090d16 100%);
       color: #fff; min-height: 100vh; display: flex; flex-direction: column;
       align-items: center; justify-content: center; text-align: center;
-      padding: 20px; overflow-x: hidden; position: relative;
+      padding: 16px; overflow-x: hidden; position: relative;
     }
-    .snowflake {
-      position: fixed; top: -10px; color: #fff; user-select: none;
-      pointer-events: none; z-index: 1; animation: fall linear infinite;
+    canvas#fx-canvas {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 1;
     }
-    @keyframes fall { to { transform: translateY(105vh); } }
-    .lights {
-      display: flex; justify-content: center; gap: 12px; margin-bottom: 14px;
-    }
-    .light {
-      width: 12px; height: 12px; border-radius: 50%;
-      animation: blink 1.2s infinite alternate;
-    }
-    .light:nth-child(1) { background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; }
-    .light:nth-child(2) { background: #ffd700; box-shadow: 0 0 10px #ffd700; animation-delay: 0.3s; }
-    .light:nth-child(3) { background: #4ade80; box-shadow: 0 0 10px #4ade80; animation-delay: 0.6s; }
-    .light:nth-child(4) { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 0.9s; }
-    .light:nth-child(5) { background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; animation-delay: 0.2s; }
-    @keyframes blink { from { opacity: 0.4; transform: scale(0.9); } to { opacity: 1; transform: scale(1.2); } }
     .container {
-      background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 215, 0, 0.25); border-radius: 22px;
-      padding: 28px 20px; max-width: 430px; width: 100%; z-index: 2;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55); margin: 10px 0;
+      background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 24px;
+      padding: 26px 18px; max-width: 440px; width: 100%; z-index: 2;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65); margin: 10px 0;
     }
-    h1 { color: #ffd700; font-size: 2.1rem; margin: 10px 0; text-shadow: 0 0 12px rgba(255, 215, 0, 0.5); }
-    p { font-size: 1.05rem; line-height: 1.6; margin-bottom: 14px; }
+    .intro-title {
+      font-size: 1.45rem; font-weight: bold; color: #ffd700;
+      text-shadow: 0 0 12px rgba(255, 215, 0, 0.6); margin-bottom: 6px;
+    }
+    .intro-stage {
+      display: flex; align-items: center; justify-content: center;
+      gap: 18px; margin: 18px 0 8px;
+    }
     .star-btn {
       font-size: 5rem; background: none; border: none; cursor: pointer;
-      animation: pulse 1.5s infinite; margin: 12px 0;
+      animation: pulse 1.4s infinite; line-height: 1;
+    }
+    .gtj-logo-intro {
+      width: 112px; height: auto; border-radius: 16px;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+      animation: floatLogo 2.6s ease-in-out infinite;
+    }
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
     @keyframes pulse {
-      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px #ffd700); }
-      50% { transform: scale(1.15); filter: drop-shadow(0 0 25px #ffea00); }
+      0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 12px #ffd700); }
+      50% { transform: scale(1.18) rotate(6deg); filter: drop-shadow(0 0 28px #ffea00); }
     }
-    .tree { font-size: 3.5rem; margin: 4px 0; animation: glow 2s infinite alternate; }
-    @keyframes glow {
-      from { filter: drop-shadow(0 0 5px #00ff66); }
-      to { filter: drop-shadow(0 0 20px #ffd700); }
+    .lights { display: flex; justify-content: center; gap: 10px; margin-bottom: 12px; }
+    .light { width: 11px; height: 11px; border-radius: 50%; animation: blink 1s infinite alternate; }
+    .light:nth-child(odd) { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+    .light:nth-child(even) { background: #ffd700; box-shadow: 0 0 10px #ffd700; animation-delay: 0.4s; }
+    .light:nth-child(3n) { background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: 0.7s; }
+    @keyframes blink { from { opacity: 0.35; transform: scale(0.85); } to { opacity: 1; transform: scale(1.25); } }
+
+    h1 {
+      color: #ffd700; font-size: 2rem; margin: 4px 0 8px;
+      text-shadow: 0 0 14px rgba(255, 215, 0, 0.6);
     }
-    .photo-frame {
-      position: relative; margin: 16px auto 20px; max-width: 320px;
-      padding: 8px; border-radius: 20px;
-      background: linear-gradient(135deg, #ffd700, #e11d48, #4ade80);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+
+    /* Presépio em destaque */
+    .nativity-box {
+      background: linear-gradient(180deg, #1e1b4b 0%, #312e81 65%, #451a03 100%);
+      border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 18px;
+      padding: 12px 10px 8px; margin: 10px 0 14px; position: relative;
+      box-shadow: inset 0 0 25px rgba(255, 215, 0, 0.15);
     }
-    .santa-photo {
-      display: block; width: 100%; max-height: 400px;
-      object-fit: cover; border-radius: 14px; background: #0f172a;
+    .nativity-svg { width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto; }
+
+    .card-middle {
+      display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 8px;
     }
-    .recipient-name {
-      font-size: 1.45rem; font-weight: bold; color: #4ade80;
-      margin: 6px 0 16px; letter-spacing: 1px;
+    .message {
+      color: #fef3c7; font-size: 1.02rem; line-height: 1.55;
+      background: rgba(255, 255, 255, 0.05); padding: 14px; border-radius: 14px;
+      border-left: 3px solid #ffd700;
     }
-    .message { color: #fef3c7; font-size: 1.05rem; }
-    .decor-row { font-size: 1.8rem; margin: 14px 0 6px; letter-spacing: 6px; }
-    .btn-wpp {
-      display: inline-block; width: 100%; padding: 14px; border-radius: 12px;
-      background: #25d366; color: #fff; font-size: 1rem; font-weight: bold;
-      text-decoration: none; margin-top: 16px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+
+    /* Caixinha de presente animada */
+    .gift-stage {
+      position: relative; width: 220px; height: 250px; margin: 18px auto 6px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
     }
+    .photo-pop {
+      position: absolute; bottom: 58px; width: 175px; height: 175px;
+      border-radius: 16px; padding: 5px;
+      background: linear-gradient(135deg, #ffd700, #ef4444, #22c55e);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      transform: translateY(70px) scale(0.2); opacity: 0; z-index: 2;
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.5s, opacity 0.6s ease 0.5s;
+    }
+    .gift-stage.opened .photo-pop {
+      transform: translateY(-10px) scale(1); opacity: 1;
+    }
+    .photo-pop img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block;
+    }
+    .gift-lid {
+      width: 156px; height: 26px; background: #dc2626; border-radius: 6px;
+      position: relative; z-index: 4; border: 2px solid #991b1b;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      transition: transform 0.8s ease;
+    }
+    .gift-lid::before {
+      content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+      width: 24px; height: 100%; background: #facc15;
+    }
+    .gift-bow {
+      position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
+      font-size: 1.6rem; line-height: 1;
+    }
+    .gift-stage.opened .gift-lid {
+      transform: translateY(-165px) rotate(-14deg); opacity: 0.95;
+    }
+    .gift-box-body {
+      width: 142px; height: 72px; background: linear-gradient(180deg, #ef4444, #b91c1c);
+      border-radius: 0 0 10px 10px; position: relative; z-index: 3;
+      border: 2px solid #991b1b; border-top: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    .gift-box-body::before {
+      content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+      width: 24px; height: 100%; background: #facc15;
+    }
+    .gift-tag {
+      position: absolute; bottom: 8px; right: 8px; background: #fef08a;
+      color: #7f1d1d; font-size: 0.72rem; font-weight: bold; padding: 2px 6px;
+      border-radius: 4px; transform: rotate(-6deg);
+    }
+
+    .controls-row {
+      display: flex; gap: 8px; margin-top: 14px;
+    }
+    .btn {
+      flex: 1; padding: 13px 10px; border-radius: 12px; border: none;
+      font-size: 0.95rem; font-weight: bold; cursor: pointer; text-decoration: none;
+      color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-wpp { background: #25d366; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35); }
+    .btn-music { background: #334155; max-width: 120px; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- TELA INICIAL DA ESTRELA + LOGOTIPO GTJ EVENTOS -->
   <div class="container" id="screen-intro">
-    <p>Uma surpresa especial de Natal pra você 🎄</p>
-    <p style="font-size: 0.95rem; color: #cbd5e1;">Toque na estrela para abrir ✨</p>
-    <button class="star-btn" onclick="openCard()" aria-label="Abrir cartão">⭐</button>
+    <div class="intro-title">Silvan Neto te deseja... ✨</div>
+    <p style="font-size: 0.95rem; color: #cbd5e1; margin-top: 6px;">Toque na estrela para abrir o seu presente de Natal</p>
+    <div class="intro-stage">
+      <button class="star-btn" onclick="openCard()" aria-label="Abrir cartão de Natal">⭐</button>
+      <img class="gtj-logo-intro" src="logo-gtj.png" alt="G.T.J Eventos - Grupo TamoJunto">
+    </div>
   </div>
 
+  <!-- CARTÃO ABERTO -->
   <div class="container hidden" id="screen-card">
     <div class="lights">
-      <span class="light"></span><span class="light"></span><span class="light"></span><span class="light"></span><span class="light"></span>
-    </div>
-    <div class="tree">🎄</div>
-    <h1>Feliz Natal!</h1>
-    <div class="recipient-name">SILVAN ✨</div>
-
-    <div class="photo-frame">
-      <img class="santa-photo" src="IMG_20261223_235927.png" alt="Foto de Natal do Silvan">
+      <span class="light"></span><span class="light"></span><span class="light"></span>
+      <span class="light"></span><span class="light"></span><span class="light"></span>
     </div>
 
-    <p class="message">
-      Que a magia do Natal ilumine os seus caminhos, renove as suas esperanças e traga muita saúde, paz e momentos inesquecíveis ao lado de quem você ama! 🎅✨
-    </p>
+    <h1>Feliz Natal! 🎄</h1>
 
-    <div class="decor-row">🎁 ⛄ 🦌 🔔</div>
+    <!-- PRESÉPIO EM DESTAQUE -->
+    <div class="nativity-box">
+      <svg class="nativity-svg" viewBox="0 0 360 155" xmlns="http://w3.org">
+        <circle cx="180" cy="24" r="18" fill="rgba(253, 224, 71, 0.25)"/>
+        <polygon points="180,6 184,18 197,18 187,25 191,37 180,30 169,37 173,25 163,18 176,18" fill="#fde047"/>
+        <line x1="180" y1="38" x2="180" y2="85" stroke="rgba(253, 224, 71, 0.45)" stroke-width="2" stroke-dasharray="3,3"/>
+        <polygon points="65,88 180,42 295,88" fill="none" stroke="#d97706" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="85" y1="88" x2="85" y2="142" stroke="#92400e" stroke-width="5"/>
+        <line x1="275" y1="88" x2="275" y2="142" stroke="#92400e" stroke-width="5"/>
+        <circle cx="128" cy="96" r="10" fill="#fed7aa"/>
+        <path d="M113,142 Q115,108 128,108 Q141,108 143,142 Z" fill="#0284c7"/>
+        <line x1="110" y1="86" x2="110" y2="142" stroke="#fde68a" stroke-width="2.5"/>
+        <circle cx="232" cy="100" r="9.5" fill="#fed7aa"/>
+        <path d="M217,142 Q220,111 232,111 Q244,111 247,142 Z" fill="#f8fafc"/>
+        <path d="M222,94 Q232,87 242,94 L245,122 L219,122 Z" fill="#38bdf8" opacity="0.85"/>
+        <polygon points="162,126 198,126 192,142 168,142" fill="#b45309"/>
+        <line x1="164" y1="142" x2="196" y2="124" stroke="#78350f" stroke-width="3"/>
+        <line x1="196" y1="142" x2="164" y2="124" stroke="#78350f" stroke-width="3"/>
+        <ellipse cx="180" cy="123" rx="13" ry="6" fill="#fef08a"/>
+        <circle cx="174" cy="121" r="5" fill="#fed7aa"/>
+        <rect x="40" y="142" width="280" height="6" rx="3" fill="#78350f"/>
+      </svg>
+    </div>
 
-    <a class="btn-wpp" id="wpp-link" href="#" target="_blank">Compartilhar no WhatsApp 📲</a>
+    <div class="card-middle">
+      <p class="message">
+        "Que o nascimento do Menino Jesus renove a fé, a esperança e encha o seu lar de paz, amor e bênçãos neste Natal!" ✨🙏
+      </p>
+
+      <!-- CAIXINHA COM A FOTO SAINDO DE DENTRO -->
+      <div class="gift-stage" id="gift-stage">
+        <div class="photo-pop">
+          <img src="IMG_20261223_235927.png" alt="Silvan Neto">
+        </div>
+        <div class="gift-lid">
+          <span class="gift-bow">🎀</span>
+        </div>
+        <div class="gift-box-body">
+          <span class="gift-tag">Silvan Neto</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <button class="btn btn-music" id="music-btn" onclick="toggleMusic()">🔊 Música</button>
+      <a class="btn btn-wpp" id="wpp-link" href="#" target="_blank">Enviar no WhatsApp 📲</a>
+    </div>
   </div>
 
   <script>
-    const shareText = '🎄 Fiz um cartão especial de Natal! Toque no link para abrir: ' + window.location.href;
+    const shareText = '⭐ Silvan Neto te deseja um Feliz Natal! Toque na estrela para abrir: ' + window.location.href;
     document.getElementById('wpp-link').href = 'https://whatsapp.com' + encodeURIComponent(shareText);
 
-    function openCard() {
-      document.getElementById('screen-intro').classList.add('hidden');
-      document.getElementById('screen-card').classList.remove('hidden');
-      startSnow();
-    }
+    let audioCtx = null;
+    let isPlaying = false;
+Use o código com cuidado.
+let musicTimer = null;
+const notes = [
+[659.25, 0.25], [659.25, 0.25], [659.25, 0.5],
+[659.25, 0.25], [659.25, 0.25], [659.25, 0.5],
+[659.25, 0.25], [783.99, 0.25], [523.25, 0.35], [587.33, 0.15], [659.25, 0.8],
+[698.46, 0.25], [698.46, 0.25], [698.46, 0.35], [698.46, 0.15],
+[698.46, 0.25], [659.25, 0.25], [659.25, 0.25], [659.25, 0.25],
+[659.25, 0.25], [587.33, 0.25], [587.33, 0.25], [659.25, 0.25], [587.33, 0.5], [783.99, 0.5]
+];
+function playMelody() {
+if (!isPlaying) return;
+if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+if (audioCtx.state === 'suspended') audioCtx.resume();
+let time = audioCtx.currentTime;
+let totalDuration = 0;
+notes.forEach(([freq, dur]) => {
+const osc = audioCtx.createOscillator();
+const gain = audioCtx.createGain();
+osc.type = 'triangle';
+osc.frequency.setValueAtTime(freq, time);
+gain.gain.setValueAtTime(0.18, time);
+gain.gain.exponentialRampToValueAtTime(0.001, time + dur * 0.95);
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+osc.start(time);
+osc.stop(time + dur);
+time += dur + 0.04;
+totalDuration += (dur + 0.04) * 1000;
+});
+musicTimer = setTimeout(playMelody, totalDuration + 600);
+}
+function toggleMusic() {
+const btn = document.getElementById('music-btn');
+if (isPlaying) {
+isPlaying = false;
+clearTimeout(musicTimer);
+btn.textContent = '🔇 Mudo';
+} else {
+isPlaying = true;
+btn.textContent = '🔊 Música';
+playMelody();
+}
+}
+const canvas = document.getElementById('fx-canvas');
+const ctx = canvas.getContext('2d');
+let flakes = [];
+let sparks = [];
+function resizeCanvas() {
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+function spawnFirework() {
+const x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
+const y = Math.random() * canvas.height * 0.45 + 40;
+const colors = ['#ffd700', '#ef4444', '#22c55e', '#38bdf8', '#ffffff'];
+const color = colors[Math.floor(Math.random() * colors.length)];
+for (let i = 0; i < 28; i++) {
+const angle = (Math.PI * 2 / 28) * i;
+const speed = Math.random() * 2.8 + 1.2;
+sparks.push({
+x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+alpha: 1, color
+});
+}
+}
+function startChristmasEvent() {
+for (let i = 0; i < 45; i++) {
+flakes.push({
+x: Math.random() * canvas.width,
+y: Math.random() * canvas.height,
+r: Math.random() * 3 + 1.5,
+s: Math.random() * 1.2 + 0.5
+});
+}
+spawnFirework();
+setInterval(spawnFirework, 1800);
+function animate() {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+flakes.forEach(f => {
+ctx.beginPath();
+ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+ctx.fill();
+f.y += f.s;
+if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+});
+sparks.forEach((p, idx) => {
+ctx.globalAlpha = p.alpha;
+ctx.fillStyle = p.color;
+ctx.beginPath();
+ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
+ctx.fill();
+p.x += p.vx;
+p.y += p.vy;
+p.vy += 0.03;
+p.alpha -= 0.018;
+if (p.alpha <= 0) sparks.splice(idx, 1);
+});
+ctx.globalAlpha = 1;
+requestAnimationFrame(animate);
+}
+animate();
+}
+function openCard() {
+document.getElementById('screen-intro').classList.add('hidden');
+document.getElementById('screen-card').classList.remove('hidden');
+isPlaying = true;
+playMelody();
+startChristmasEvent();
+setTimeout(() => {
+document.getElementById('gift-stage').classList.add('opened');
+}, 450);
+}
 
-    function startSnow() {
-      setInterval(() => {
-        const flake = document.createElement('div');
-        flake.className = 'snowflake';
-        flake.textContent = '❄️';
-        flake.style.left = Math.random() * 100 + 'vw';
-        flake.style.fontSize = (Math.random() * 14 + 10) + 'px';
-        flake.style.animationDuration = (Math.random() * 3 + 3) + 's';
-        document.body.appendChild(flake);
-        setTimeout(() => flake.remove(), 6000);
-      }, 250);
-    }
-  </script>
-</body>
-</html>
+
+
+3. Toque em **Commit changes**, aguarde **1 minuto** e recarregue **`https://izacrists-bel.github.io/Cartao-Natal-Silvan/`**.
+
+<FollowUp>
+Se você quiser também **exibir o logotipo G.T.J Eventos dentro do cartão aberto** (por exemplo, no rodapé ou ao lado da assinatura) ou **ajustar o tamanho dele ao lado da estrela**, me avise como ficou quando abrir o link.
+</FollowUp>
