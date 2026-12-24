@@ -182,135 +182,126 @@
     </div>
   </div>
 
-  <script>
-    var shareText = '⭐ De Silvan Neto: Feliz Natal! Toque na estrela para abrir o seu presente: ' + window.location.href;
+      var shareText = '⭐ De Silvan Neto: Feliz Natal! Toque na estrela para abrir o seu presente: ' + window.location.href;
     document.getElementById('wpp-link').href = 'https://' + 'wa.me/?text=' + encodeURIComponent(shareText);
 
     var audioCtx = null;
     var isPlaying = false;
     var musicTimer = null;
-Use o código com cuidado.
-var freqs = new Array(659.25,659.25,659.25, 659.25,659.25,659.25, 659.25,783.99,523.25,587.33,659.25, 698.46,698.46,698.46,698.46, 698.46,659.25,659.25,659.25, 659.25,587.33,587.33,659.25,587.33,783.99);
-var durs = new Array(0.25,0.25,0.5, 0.25,0.25,0.5, 0.25,0.25,0.35,0.15,0.8, 0.25,0.25,0.35,0.15, 0.25,0.25,0.25,0.25, 0.25,0.25,0.25,0.25,0.5,0.5);
-function playMelody() {
-if (isPlaying) {
-if (!audioCtx && window.AudioContext) {
-audioCtx = new window.AudioContext();
-}
-if (audioCtx) {
-if (audioCtx.state === 'suspended') {
-audioCtx.resume();
-}
-var time = audioCtx.currentTime;
-var totalDuration = 0;
-for (var i = 0; i < freqs.length; i++) {
-var osc = audioCtx.createOscillator();
-var gain = audioCtx.createGain();
-osc.type = 'triangle';
-osc.frequency.setValueAtTime(freqs.at(i), time);
-gain.gain.setValueAtTime(0.18, time);
-gain.gain.exponentialRampToValueAtTime(0.001, time + durs.at(i) * 0.95);
-osc.connect(gain);
-gain.connect(audioCtx.destination);
-osc.start(time);
-osc.stop(time + durs.at(i));
-time += durs.at(i) + 0.04;
-totalDuration += (durs.at(i) + 0.04) * 1000;
-}
-musicTimer = setTimeout(playMelody, totalDuration + 600);
-}
-}
-}
-function toggleMusic() {
-var btn = document.getElementById('music-btn');
-if (isPlaying) {
-isPlaying = false;
-clearTimeout(musicTimer);
-btn.textContent = '🔇 Mudo';
-} else {
-isPlaying = true;
-btn.textContent = '🔊 Música';
-playMelody();
-}
-}
-function toggleGift() {
-document.getElementById('gift-stage').classList.toggle('opened');
-}
-var canvas = document.getElementById('fx-canvas');
-var ctx = canvas.getContext('2d');
-var flakes = new Array();
-var sparks = new Array();
-var colors = new Array('#ffd700', '#ef4444', '#22c55e', '#38bdf8', '#ffffff');
-function resizeCanvas() {
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-}
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
-function spawnFirework() {
-var x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
-var y = Math.random() * canvas.height * 0.45 + 40;
-var color = colors.at(Math.floor(Math.random() * colors.length));
-for (var i = 0; i < 28; i++) {
-var angle = (Math.PI * 2 / 28) * i;
-var speed = Math.random() * 2.8 + 1.2;
-sparks.push({ x: x, y: y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, alpha: 1, color: color });
-}
-}
-function startChristmasEvent() {
-for (var i = 0; i < 45; i++) {
-flakes.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 3 + 1.5, s: Math.random() * 1.2 + 0.5 });
-}
-spawnFirework();
-setInterval(spawnFirework, 1800);
-function animate() {
-ctx.clearRect(0, 0, canvas.width, canvas.height);
-ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-for (var j = 0; j < flakes.length; j++) {
-var f = flakes.at(j);
-ctx.beginPath();
-ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-ctx.fill();
-f.y += f.s;
-if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
-}
-for (var k = sparks.length - 1; k >= 0; k--) {
-var p = sparks.at(k);
-ctx.globalAlpha = p.alpha;
-ctx.fillStyle = p.color;
-ctx.beginPath();
-ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
-ctx.fill();
-p.x += p.vx;
-p.y += p.vy;
-p.vy += 0.03;
-p.alpha -= 0.018;
-if (p.alpha <= 0) sparks.splice(k, 1);
-}
-ctx.globalAlpha = 1;
-requestAnimationFrame(animate);
-}
-animate();
-}
-function openCard() {
-document.getElementById('screen-intro').classList.add('hidden');
-document.getElementById('screen-card').classList.remove('hidden');
-isPlaying = true;
-playMelody();
-startChristmasEvent();
-setTimeout(function() {
-document.getElementById('gift-stage').classList.add('opened');
-}, 450);
-}
+    var freqs = [659.25,659.25,659.25, 659.25,659.25,659.25, 659.25,783.99,523.25,587.33,659.25, 698.46,698.46,698.46,698.46, 698.46,659.25,659.25,659.25, 659.25,587.33,587.33,659.25,587.33,783.99];
+    var durs = [0.25,0.25,0.5, 0.25,0.25,0.5, 0.25,0.25,0.35,0.15,0.8, 0.25,0.25,0.35,0.15, 0.25,0.25,0.25,0.25, 0.25,0.25,0.25,0.25,0.5,0.5];
 
+    function playMelody() {
+      if (!isPlaying) return;
+      if (!audioCtx && window.AudioContext) audioCtx = new window.AudioContext();
+      if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var time = audioCtx.currentTime;
+      var totalDuration = 0;
+      for (var i = 0; i < freqs.length; i++) {
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freqs[i], time);
+        gain.gain.setValueAtTime(0.18, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + durs[i] * 0.95);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(time);
+        osc.stop(time + durs[i]);
+        time += durs[i] + 0.04;
+        totalDuration += (durs[i] + 0.04) * 1000;
+      }
+      musicTimer = setTimeout(playMelody, totalDuration + 600);
+    }
 
+    function toggleMusic() {
+      var btn = document.getElementById('music-btn');
+      if (isPlaying) {
+        isPlaying = false;
+        clearTimeout(musicTimer);
+        btn.textContent = '🔇 Mudo';
+      } else {
+        isPlaying = true;
+        btn.textContent = '🔊 Música';
+        playMelody();
+      }
+    }
 
-### O que foi ajustado e conferido:
-* **Caixa interativa (`toggleGift()`):** Ela abre automaticamente ao entrar no cartão e **abre ou fecha toda vez que tocar nela**.
-* **Link do WhatsApp corrigido:** Abre direto o aplicativo com a mensagem pronta e o endereço do cartão.
-* **Código 100% inteiro:** Vai da primeira linha (`<!DOCTYPE html>`) até a última (`</html>`) sem cortes.
+    function toggleGift() {
+      document.getElementById('gift-stage').classList.toggle('opened');
+    }
 
-<FollowUp>
-Depois de colar e clicar em **Commit changes**, me avise se:
-* A **estrela**, a **caixa de presente** e o **WhatsApp** funcionaram certinho
-</FollowUp>
+    var canvas = document.getElementById('fx-canvas');
+    var ctx = canvas.getContext('2d');
+    var flakes = [];
+    var sparks = [];
+    var colors = ['#ffd700', '#ef4444', '#22c55e', '#38bdf8', '#ffffff'];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function spawnFirework() {
+      var x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
+      var y = Math.random() * canvas.height * 0.45 + 40;
+      var color = colors[Math.floor(Math.random() * colors.length)];
+      for (var i = 0; i < 28; i++) {
+        var angle = (Math.PI * 2 / 28) * i;
+        var speed = Math.random() * 2.8 + 1.2;
+        sparks.push({ x: x, y: y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, alpha: 1, color: color });
+      }
+    }
+
+    function startChristmasEvent() {
+      for (var i = 0; i < 45; i++) {
+        flakes.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 3 + 1.5, s: Math.random() * 1.2 + 0.5 });
+      }
+      spawnFirework();
+      setInterval(spawnFirework, 1800);
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        for (var j = 0; j < flakes.length; j++) {
+          var f = flakes[j];
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          f.y += f.s;
+          if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+        }
+        for (var k = sparks.length - 1; k >= 0; k--) {
+          var p = sparks[k];
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.03;
+          p.alpha -= 0.018;
+          if (p.alpha <= 0) sparks.splice(k, 1);
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    function openCard() {
+      document.getElementById('screen-intro').classList.add('hidden');
+      document.getElementById('screen-card').classList.remove('hidden');
+      isPlaying = true;
+      playMelody();
+      startChristmasEvent();
+      setTimeout(function() {
+        document.getElementById('gift-stage').classList.add('opened');
+      }, 450);
+    }
+  </script>
+</body>
+</html>
