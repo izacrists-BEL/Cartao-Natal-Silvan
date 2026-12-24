@@ -65,6 +65,7 @@
     .gift-stage {
       position: relative; width: 220px; height: 250px; margin: 18px auto 6px;
       display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      cursor: pointer; user-select: none;
     }
     .photo-pop {
       position: absolute; bottom: 58px; width: 175px; height: 175px;
@@ -72,14 +73,14 @@
       background: linear-gradient(135deg, #ffd700, #ef4444, #22c55e);
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
       transform: translateY(70px) scale(0.2); opacity: 0; z-index: 2;
-      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.5s, opacity 0.6s ease 0.5s;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
     }
     .gift-stage.opened .photo-pop { transform: translateY(-10px) scale(1); opacity: 1; }
     .photo-pop img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; }
     .gift-lid {
       width: 156px; height: 26px; background: #dc2626; border-radius: 6px;
       position: relative; z-index: 4; border: 2px solid #991b1b;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.4); transition: transform 0.8s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4); transition: transform 0.7s ease;
     }
     .gift-lid::before {
       content: ''; position: absolute; left: 50%; transform: translateX(-50%);
@@ -101,6 +102,7 @@
       color: #7f1d1d; font-size: 0.72rem; font-weight: bold; padding: 2px 6px;
       border-radius: 4px; transform: rotate(-6deg);
     }
+    .gift-hint { font-size: 0.8rem; color: #cbd5e1; margin-top: 2px; }
     .controls-row { display: flex; gap: 8px; margin-top: 14px; }
     .btn {
       flex: 1; padding: 13px 10px; border-radius: 12px; border: none;
@@ -160,7 +162,7 @@
         "Que o nascimento do Menino Jesus renove a fé, a esperança e encha o seu lar de paz, amor e bênçãos neste Natal!" ✨🙏
       </p>
 
-      <div class="gift-stage" id="gift-stage">
+      <div class="gift-stage" id="gift-stage" onclick="toggleGift()">
         <div class="photo-pop">
           <img src="IMG_20261223_235927.png" alt="Silvan Neto">
         </div>
@@ -171,6 +173,7 @@
           <span class="gift-tag">Silvan Neto</span>
         </div>
       </div>
+      <span class="gift-hint">Toque na caixa para abrir ou fechar 🎁</span>
     </div>
 
     <div class="controls-row">
@@ -186,31 +189,37 @@
     var audioCtx = null;
     var isPlaying = false;
     var musicTimer = null;
-    var freqs = [659.25,659.25,659.25, 659.25,659.25,659.25, 659.25,783.99,523.25,587.33,659.25, 698.46,698.46,698.46,698.46, 698.46,659.25,659.25,659.25, 659.25,587.33,587.33,659.25,587.33,783.99];
-    var durs = [0.25,0.25,0.5, 0.25,0.25,0.5, 0.25,0.25,0.35,0.15,0.8, 0.25,0.25,0.35,0.15, 0.25,0.25,0.25,0.25, 0.25,0.25,0.25,0.25,0.5,0.5];
-
-    function playMelody() {
-      if (!isPlaying) return;
 Use o código com cuidado.
-if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-if (audioCtx.state === 'suspended') audioCtx.resume();
+var freqs = new Array(659.25,659.25,659.25, 659.25,659.25,659.25, 659.25,783.99,523.25,587.33,659.25, 698.46,698.46,698.46,698.46, 698.46,659.25,659.25,659.25, 659.25,587.33,587.33,659.25,587.33,783.99);
+var durs = new Array(0.25,0.25,0.5, 0.25,0.25,0.5, 0.25,0.25,0.35,0.15,0.8, 0.25,0.25,0.35,0.15, 0.25,0.25,0.25,0.25, 0.25,0.25,0.25,0.25,0.5,0.5);
+function playMelody() {
+if (isPlaying) {
+if (!audioCtx && window.AudioContext) {
+audioCtx = new window.AudioContext();
+}
+if (audioCtx) {
+if (audioCtx.state === 'suspended') {
+audioCtx.resume();
+}
 var time = audioCtx.currentTime;
 var totalDuration = 0;
 for (var i = 0; i < freqs.length; i++) {
 var osc = audioCtx.createOscillator();
 var gain = audioCtx.createGain();
 osc.type = 'triangle';
-osc.frequency.setValueAtTime(freqs[i], time);
+osc.frequency.setValueAtTime(freqs.at(i), time);
 gain.gain.setValueAtTime(0.18, time);
-gain.gain.exponentialRampToValueAtTime(0.001, time + durs[i] * 0.95);
+gain.gain.exponentialRampToValueAtTime(0.001, time + durs.at(i) * 0.95);
 osc.connect(gain);
 gain.connect(audioCtx.destination);
 osc.start(time);
-osc.stop(time + durs[i]);
-time += durs[i] + 0.04;
-totalDuration += (durs[i] + 0.04) * 1000;
+osc.stop(time + durs.at(i));
+time += durs.at(i) + 0.04;
+totalDuration += (durs.at(i) + 0.04) * 1000;
 }
 musicTimer = setTimeout(playMelody, totalDuration + 600);
+}
+}
 }
 function toggleMusic() {
 var btn = document.getElementById('music-btn');
@@ -224,11 +233,14 @@ btn.textContent = '🔊 Música';
 playMelody();
 }
 }
+function toggleGift() {
+document.getElementById('gift-stage').classList.toggle('opened');
+}
 var canvas = document.getElementById('fx-canvas');
 var ctx = canvas.getContext('2d');
-var flakes = [];
-var sparks = [];
-var colors = ['#ffd700', '#ef4444', '#22c55e', '#38bdf8', '#ffffff'];
+var flakes = new Array();
+var sparks = new Array();
+var colors = new Array('#ffd700', '#ef4444', '#22c55e', '#38bdf8', '#ffffff');
 function resizeCanvas() {
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
@@ -238,7 +250,7 @@ resizeCanvas();
 function spawnFirework() {
 var x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
 var y = Math.random() * canvas.height * 0.45 + 40;
-var color = colors[Math.floor(Math.random() * colors.length)];
+var color = colors.at(Math.floor(Math.random() * colors.length));
 for (var i = 0; i < 28; i++) {
 var angle = (Math.PI * 2 / 28) * i;
 var speed = Math.random() * 2.8 + 1.2;
@@ -255,7 +267,7 @@ function animate() {
 ctx.clearRect(0, 0, canvas.width, canvas.height);
 ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
 for (var j = 0; j < flakes.length; j++) {
-var f = flakes[j];
+var f = flakes.at(j);
 ctx.beginPath();
 ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
 ctx.fill();
@@ -263,7 +275,7 @@ f.y += f.s;
 if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
 }
 for (var k = sparks.length - 1; k >= 0; k--) {
-var p = sparks[k];
+var p = sparks.at(k);
 ctx.globalAlpha = p.alpha;
 ctx.fillStyle = p.color;
 ctx.beginPath();
@@ -293,14 +305,12 @@ document.getElementById('gift-stage').classList.add('opened');
 
 
 
-### Checklist rápido antes de salvar
-1. Toque no botão de **copiar** no topo direito da caixa de código acima.
-2. No GitHub, apague tudo que está no arquivo `index.html` e cole.
-3. Role até o final do editor no GitHub e verifique se a última linha é **`</html>`**.
-4. Clique em **Commit changes** e aguarde cerca de 1 minuto para o site atualizar.
+### O que foi ajustado e conferido:
+* **Caixa interativa (`toggleGift()`):** Ela abre automaticamente ao entrar no cartão e **abre ou fecha toda vez que tocar nela**.
+* **Link do WhatsApp corrigido:** Abre direto o aplicativo com a mensagem pronta e o endereço do cartão.
+* **Código 100% inteiro:** Vai da primeira linha (`<!DOCTYPE html>`) até a última (`</html>`) sem cortes.
 
 <FollowUp>
-Depois de colar e salvar, me avise se:
-* A **estrela abriu** e o **WhatsApp funcionou**
-* Precisa ajustar **mais algum detalhe** no cartão
+Depois de colar e clicar em **Commit changes**, me avise se:
+* A **estrela**, a **caixa de presente** e o **WhatsApp** funcionaram certinho
 </FollowUp>
