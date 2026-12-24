@@ -180,34 +180,35 @@
   </div>
 
   <script>
-    var shareText = '⭐ De Silvan Neto: Feliz Natal! Toque na estrela para abrir o seu presente: ' + window.location.hr
-    document.getElementById('wpp
+    var shareText = '⭐ De Silvan Neto: Feliz Natal! Toque na estrela para abrir o seu presente: ' + window.location.href;
+    document.getElementById('wpp-link').href = 'https://' + 'wa.me/?text=' + encodeURIComponent(shareText);
+
     var audioCtx = null;
     var isPlaying = false;
     var musicTimer = null;
     var freqs = new Array(659.25,659.25,659.25, 659.25,659.25,659.25, 659.25,783.99,523.25,587.33,659.25, 698.46,698.46,698.46,698.46, 698.46,659.25,659.25,659.25, 659.25,587.33,587.33,659.25,587.33,783.99);
     var durs = new Array(0.25,0.25,0.5, 0.25,0.25,0.5, 0.25,0.25,0.35,0.15,0.8, 0.25,0.25,0.35,0.15, 0.25,0.25,0.25,0.25, 0.25,0.25,0.25,0.25,0.5,0.5);
 
-function playMelody() {
-  if (!isPlaying) return;
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-  var time = audioCtx.currentTime;
-  
+    function playMelody() {
+      if (!isPlaying) return;
+Use o código com cuidado.
+if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+if (audioCtx.state === 'suspended') audioCtx.resume();
+var time = audioCtx.currentTime;
 var totalDuration = 0;
 for (var i = 0; i < freqs.length; i++) {
 var osc = audioCtx.createOscillator();
 var gain = audioCtx.createGain();
 osc.type = 'triangle';
-osc.frequency.setValueAtTime(freqs.at(i), time);
+osc.frequency.setValueAtTime(freqs[i], time);
 gain.gain.setValueAtTime(0.18, time);
-gain.gain.exponentialRampToValueAtTime(0.001, time + durs.at(i) * 0.95);
+gain.gain.exponentialRampToValueAtTime(0.001, time + durs[i] * 0.95);
 osc.connect(gain);
 gain.connect(audioCtx.destination);
 osc.start(time);
-osc.stop(time + durs.at(i));
-time += durs.at(i) + 0.04;
-totalDuration += (durs.at(i) + 0.04) * 1000;
+osc.stop(time + durs[i]);
+time += durs[i] + 0.04;
+totalDuration += (durs[i] + 0.04) * 1000;
 }
 musicTimer = setTimeout(playMelody, totalDuration + 600);
 }
@@ -237,7 +238,7 @@ resizeCanvas();
 function spawnFirework() {
 var x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
 var y = Math.random() * canvas.height * 0.45 + 40;
-var color = colors.at(Math.floor(Math.random() * colors.length));
+var color = colors[Math.floor(Math.random() * colors.length)];
 for (var i = 0; i < 28; i++) {
 var angle = (Math.PI * 2 / 28) * i;
 var speed = Math.random() * 2.8 + 1.2;
@@ -254,7 +255,7 @@ function animate() {
 ctx.clearRect(0, 0, canvas.width, canvas.height);
 ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
 for (var j = 0; j < flakes.length; j++) {
-var f = flakes.at(j);
+var f = flakes[j];
 ctx.beginPath();
 ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
 ctx.fill();
@@ -262,7 +263,7 @@ f.y += f.s;
 if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
 }
 for (var k = sparks.length - 1; k >= 0; k--) {
-var p = sparks.at(k);
+var p = sparks[k];
 ctx.globalAlpha = p.alpha;
 ctx.fillStyle = p.color;
 ctx.beginPath();
@@ -289,9 +290,21 @@ setTimeout(function() {
 document.getElementById('gift-stage').classList.add('opened');
 }, 450);
 }
-</script>
-</body>
-</html>
 
 
 
+### Para finalizar sem erro:
+1. Toque no ícone de **copiar** no canto superior direito do bloco de código acima.
+2. No editor do GitHub, selecione tudo, apague e cole esse código inteiro.
+3. Clique em **Commit changes** e descanse!
+
+<FeedbackBlock>
+  <FeedbackQuestion
+    question="O código funcionou ao colar?"
+    options="Sim, tudo funcionou|WhatsApp ainda não abre|Foto não apareceu|Estrela não abriu"
+  />
+  <FeedbackQuestion
+    question="O formato da resposta ajudou?"
+    options="Queria menos código|Faltou explicar como colar|Ficou ótimo assim"
+  />
+</FeedbackBlock>
