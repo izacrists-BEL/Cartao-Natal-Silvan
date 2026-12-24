@@ -186,8 +186,8 @@
     var audioCtx = null;
     var isPlaying = false;
     var musicTimer = null;
-    var freqs = new Array(659.25,659.25,659.25, 659.25,659.25,659.25, 659.25,783.99,523.25,587.33,659.25, 698.46,698.46,698.46,698.46, 698.46,659.25,659.25,659.25, 659.25,587.33,587.33,659.25,587.33,783.99);
-    var durs = new Array(0.25,0.25,0.5, 0.25,0.25,0.5, 0.25,0.25,0.35,0.15,0.8, 0.25,0.25,0.35,0.15, 0.25,0.25,0.25,0.25, 0.25,0.25,0.25,0.25,0.5,0.5);
+    var freqs = [659.25,659.25,659.25, 659.25,659.25,659.25, 659.25,783.99,523.25,587.33,659.25, 698.46,698.46,698.46,698.46, 698.46,659.25,659.25,659.25, 659.25,587.33,587.33,659.25,587.33,783.99];
+    var durs = [0.25,0.25,0.5, 0.25,0.25,0.5, 0.25,0.25,0.35,0.15,0.8, 0.25,0.25,0.35,0.15, 0.25,0.25,0.25,0.25, 0.25,0.25,0.25,0.25,0.5,0.5];
 
     function playMelody() {
       if (!isPlaying) return;
@@ -226,9 +226,9 @@ playMelody();
 }
 var canvas = document.getElementById('fx-canvas');
 var ctx = canvas.getContext('2d');
-var flakes = new Array();
-var sparks = new Array();
-var colors = new Array('#ffd700', '#ef4444', '#22c55e', '#38bdf8', '#ffffff');
+var flakes = [];
+var sparks = [];
+var colors = ['#ffd700', '#ef4444', '#22c55e', '#38bdf8', '#ffffff'];
 function resizeCanvas() {
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
@@ -293,18 +293,14 @@ document.getElementById('gift-stage').classList.add('opened');
 
 
 
-### Para finalizar sem erro:
-1. Toque no ícone de **copiar** no canto superior direito do bloco de código acima.
-2. No editor do GitHub, selecione tudo, apague e cole esse código inteiro.
-3. Clique em **Commit changes** e descanse!
+### Checklist rápido antes de salvar
+1. Toque no botão de **copiar** no topo direito da caixa de código acima.
+2. No GitHub, apague tudo que está no arquivo `index.html` e cole.
+3. Role até o final do editor no GitHub e verifique se a última linha é **`</html>`**.
+4. Clique em **Commit changes** e aguarde cerca de 1 minuto para o site atualizar.
 
-<FeedbackBlock>
-  <FeedbackQuestion
-    question="O código funcionou ao colar?"
-    options="Sim, tudo funcionou|WhatsApp ainda não abre|Foto não apareceu|Estrela não abriu"
-  />
-  <FeedbackQuestion
-    question="O formato da resposta ajudou?"
-    options="Queria menos código|Faltou explicar como colar|Ficou ótimo assim"
-  />
-</FeedbackBlock>
+<FollowUp>
+Depois de colar e salvar, me avise se:
+* A **estrela abriu** e o **WhatsApp funcionou**
+* Precisa ajustar **mais algum detalhe** no cartão
+</FollowUp>
